@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HomeHeal Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">HomeHeal</div>
+
+    <div class="nav-right">
+        {% if current_user.is_authenticated %}
+            <div class="profile-box">
+                <p><strong>{{ current_user.name }}</strong></p>
+                <p>{{ current_user.email }}</p>
+                <p>Blood: {{ current_user.blood_group }}</p>
+                <p>Phone: {{ current_user.phone }}</p>
+                <p>{{ current_user.address }}</p>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        {% else %}
+            <a href="/login" class="login-btn">Login</a>
+            <a href="/register" class="register-btn">Register</a>
+        {% endif %}
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>AI Integrated Healthcare Assistant</h1>
+        <p>Upload prescriptions, get AI suggestions & manage medicines smartly.</p>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5">
+    </div>
+</section>
+
+{% if current_user.is_authenticated %}
+
+<section class="main-content">
+
+    <div class="card">
+        <h2>AI Chatbot</h2>
+        <input type="text" id="symptom" placeholder="Describe your symptom">
+        <button onclick="sendMessage()">Ask AI</button>
+        <div id="chatResponse"></div>
+    </div>
+
+    <div class="card">
+        <h2>Upload Prescription</h2>
+        <input type="file" id="fileInput">
+        <button onclick="uploadFile()">Upload</button>
+        <div id="fileResult"></div>
+    </div>
+
+    <div class="card">
+        <h2>Medicine Reminder</h2>
+        <input type="text" id="medicineName" placeholder="Medicine Name">
+        <input type="time" id="medicineTime">
+        <button onclick="setReminder()">Set Reminder</button>
+    </div>
+
+</section>
+
+{% else %}
+
+<div class="login-message">
+    <h2>Please login to access HomeHeal features</h2>
+</div>
+
+{% endif %}
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
